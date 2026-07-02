@@ -1,0 +1,128 @@
+#include<bits/stdc++.h>
+using namespace std;
+
+/*
+Given an integer array nums, find the contiguous subarray
+(containing at least one number) which has the largest sum,
+and return its sum.
+*/
+
+
+/*
+1. BRUTE FORCE (3 Loops)
+
+Idea:
+- Generate every possible subarray.
+- Calculate the sum of every subarray using a third loop.
+- Store the maximum sum.
+
+TC = O(n^3)
+SC = O(1)
+
+Code:
+*/
+
+class Solution {
+public:
+    int maxSubArray(vector<int>& nums) {
+        int n = nums.size();
+        int maxi = INT_MIN;
+
+        for(int i = 0; i < n; i++) {
+
+            for(int j = i; j < n; j++) {
+
+                int sum = 0;
+
+                for(int k = i; k <= j; k++) {
+                    sum += nums[k];
+                }
+
+                maxi = max(maxi, sum);
+            }
+        }
+
+        return maxi;
+    }
+};
+
+
+/*
+
+2. BETTER APPROACH (2 Loops)
+
+
+Idea:
+Instead of calculating the sum from scratch every time,
+maintain a running sum.
+
+Fix the starting index i.
+Keep extending the ending index j.
+Update the sum while moving j.
+
+TC = O(n^2)
+SC = O(1)
+
+Code:
+*/
+
+class Solution {
+public:
+    int maxSubArray(vector<int>& nums) {
+        int n = nums.size();
+        int maxi = INT_MIN;
+
+        for(int i = 0; i < n; i++) {
+
+            int sum = 0;
+
+            for(int j = i; j < n; j++) {
+
+                sum += nums[j];
+                maxi = max(maxi, sum);
+            }
+        }
+
+        return maxi;
+    }
+};
+
+
+/*
+
+3. OPTIMAL APPROACH (Kadane's Algorithm)
+
+Idea:
+Maintain a running sum.
+
+If the running sum becomes negative,
+it can never help any future subarray,
+so discard it by setting sum = 0.
+
+Keep updating the maximum sum throughout.
+
+TC = O(n)
+SC = O(1)
+
+Code:
+*/
+class Solution {
+public:
+    int maxSubArray(vector<int>& nums) {
+
+        int sum = 0;
+        int maxi = INT_MIN;
+
+        for(int i = 0; i < nums.size(); i++) {
+
+            sum += nums[i];
+
+            maxi = max(maxi, sum);
+
+            if(sum < 0)
+                sum = 0;
+        }
+
+        return maxi;
+    }
+};
